@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法政学院团委组织部招新趣味人格测试-ZZBTI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, sans-serif;
+        }
+        body {
+            background-color: #f5f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20 Q 25 15, 30 20 T 40 20' stroke='%23cce0f5' fill='none'/%3E%3Cpath d='M60 60 Q 65 55,70 60 T 80 60' stroke='%23cce0f5' fill='none'/%3E%3C/svg%3E");
+            padding: 24px 16px;
+        }
+        .wrap {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .header-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #003377;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .slogan {
+            color: #6688bb;
+            font-size: 14px;
+        }
+        .progress-bar-box {
+            background: #e6eef8;
+            height: 8px;
+            border-radius: 99px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+        .progress-inner {
+            height: 100%;
+            background: #003377;
+            border-radius: 99px;
+            transition: 0.3s width ease;
+        }
+        .page-index {
+            text-align: center;
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        /* 单题卡片 */
+        .question-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 24px;
+            box-shadow: 0 2px 14px rgba(0,30,80,0.07);
+            border: 1px solid #e1edfa;
+        }
+        .q-title {
+            font-size: 17px;
+            color: #112244;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        .option-item {
+            border: 1px solid #d0dceb;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover {
+            border-color: #004499;
+            background-color: #f3f8ff;
+        }
+        .option-item.selected {
+            background-color: #003377;
+            border-color: #003377;
+            color: #fff;
+        }
+        /* 翻页按钮区域 */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        .nav-btn {
+            flex: 1;
+            height: 48px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+        }
+        .prev-btn {
+            background: #fff;
+            border: 1px solid #003377;
+            color: #003377;
+        }
+        .next-btn {
+            background: #003377;
+            color: #fff;
+        }
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .submit-final-btn {
+            width: 100%;
+            height: 50px;
+            margin-top: 16px;
+            background: #003377;
+            color: #fff;
+            border-radius: 12px;
+            border: none;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+        }
+        /* 结果卡片样式 */
+        .result-box {
+            background: linear-gradient(145deg, #f8fbfd, #edf5fc);
+            border-radius: 16px;
+            padding: 32px 24px;
+            margin-top: 20px;
+            border: 1px solid #d1e3f7;
+            text-align: center;
+            display: none;
+        }
+        .result-ip-img {
+            width: 220px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,30,80,0.12);
+            margin: 0 auto 20px;
+        }
+        .result-title {
+            font-size: 24px;
+            color: #003377;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .result-tag {
+            font-size: 15px;
+            color: #446699;
+            margin-bottom: 14px;
+            font-style: italic;
+        }
+        .result-desc {
+            line-height: 1.75;
+            font-size: 15px;
+            color: #223355;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .fit-post {
+            font-size: 15px;
+            color: #003377;
+            padding: 8px 12px;
+            background: #e6f0fc;
+            border-radius: 8px;
+            display: inline-block;
+            text-align: left;
+        }
+        .reset-btn {
+            width: 100%;
+            height: 46px;
+            margin-top: 20px;
+            border: 1px solid #003377;
+            background: #fff;
+            color: #003377;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .footer-text {
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px dashed #b8cce4;
+            text-align: center;
+            font-size: 14px;
+            color: #334466;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="header-box">
+        <h1>法政学院团委组织部招新趣味人格测试-ZZBTI</h1>
+        <div class="slogan">ZZBTI</div>
+    </div>
+
+    <!-- 进度条 -->
+    <div class="progress-bar-box">
+        <div class="progress-inner" id="progressBar"></div>
+    </div>
+    <div class="page-index" id="pageText">第 1 题 / 共10题</div>
+
+    <!-- 单题展示区域 -->
+    <div class="question-card" id="qCard">
+        <div class="q-title" id="qTitle"></div>
+        <div id="optionBox"></div>
+    </div>
+
+    <!-- 翻页按钮 -->
+    <div class="btn-group">
+        <button class="nav-btn prev-btn" id="prevBtn">上一题</button>
+        <button class="nav-btn next-btn" id="nextBtn">下一题</button>
+    </div>
+    <button class="submit-final-btn" id="submitAllBtn">查看组织部专属测评结果</button>
+
+    <!-- 结果展示区 -->
+    <div class="result-box" id="resultBox">
+        <img class="result-ip-img" id="resImg" alt="舟舟宝人设形象">
+        <div class="result-title" id="resTitle"></div>
+        <div class="result-tag" id="resTag"></div>
+        <div class="result-desc" id="resDesc"></div>
+        <div class="fit-post" id="resFit"></div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">重新开始测试</button>
+
+    <div class="footer-text">
+        以法为帆，向海而行！无论你是质检员、操盘手、联络员、革新官，或是全面小能手，组织部零基础手把手教学，档案管理、活动统筹、班级对接、机动补位，与舟舟宝一起守护法治，期待你的加入！
+    </div>
+</div>
+
+<script>
+    // 10道题目数据
+    const questionData = [
+        {
+            title: "大批量核对团员档案，你会？",
+            options: [
+                {key:"A", text:"逐项核查细节，杜绝疏漏"},
+                {key:"B", text:"分类规划流程，按时分批完成"},
+                {key:"C", text:"有疑问主动对接沟通确认"},
+                {key:"D", text:"优化表格，简化重复操作"},
+                {key:"E", text:"灵活切换，核对、分类、对接一肩挑"}
+            ]
+        },
+        {
+            title: "策划一场团日活动，你的做事风格？",
+            options: [
+                {key:"A", text:"反复审核方案与物料细节"},
+                {key:"B", text:"做好分工表，把控整体进度"},
+                {key:"C", text:"对接各班，倾听多方诉求"},
+                {key:"D", text:"打破常规，设计新颖形式"},
+                {key:"E", text:"全程全包，策划、对接、落地全都能扛"}
+            ]
+        },
+        {
+            title: "长期重复性填表统计工作，你选择？",
+            options: [
+                {key:"A", text:"细致严谨，绝不敷衍出错"},
+                {key:"B", text:"拆分任务，按时分段打卡"},
+                {key:"C", text:"结伴协作，遇事共同商量"},
+                {key:"D", text:"钻研技巧，减少无效劳作"},
+                {key:"E", text:"随机应变，哪里缺人就补哪里"}
+            ]
+        },
+        {
+            title: "工作出现失误，第一时间怎么做？",
+            options: [
+                {key:"A", text:"全面自查，杜绝二次错误"},
+                {key:"B", text:"立刻制定补救方案，查漏补缺"},
+                {key:"C", text:"主动汇报，坦诚沟通整改"},
+                {key:"D", text:"完善流程，从根源规避问题"},
+                {key:"E", text:"统筹全局，自查+补救+沟通同步推进"}
+            ]
+        },
+        {
+            title: "部门岗位分工，你倾向认领？",
+            options: [
+                {key:"A", text:"材料审核、细节质检工作"},
+                {key:"B", text:"任务排布、整体全局统筹"},
+                {key:"C", text:"班级联络、内外沟通对接"},
+                {key:"D", text:"活动构思、玩法创意设计"},
+                {key:"E", text:"不限岗位，各类工作均可胜任"}
+            ]
+        },
+        {
+            title: "截止日期紧张、任务超负荷时，你会？",
+            options: [
+                {key:"A", text:"死守质量底线，绝不潦草交付"},
+                {key:"B", text:"梳理优先级，优先完成核心任务"},
+                {key:"C", text:"寻求队友协作分担压力"},
+                {key:"D", text:"精简次要环节，保障主线落地"},
+                {key:"E", text:"合理分配精力，多线并行高效推进"}
+            ]
+        },
+        {
+            title: "下发通知、催收各班上交材料时，你会？",
+            options: [
+                {key:"A", text:"严格执行标准，不合格直接退回"},
+                {key:"B", text:"统一模板时限，有序分批收取"},
+                {key:"C", text:"温和私聊提醒，耐心答疑解惑"},
+                {key:"D", text:"趣味文案包装，调动提交积极性"},
+                {key:"E", text:"软硬兼顾，既把控标准，又贴心沟通"}
+            ]
+        },
+        {
+            title: "课余空闲时间，自我提升的方向？",
+            options: [
+                {key:"A", text:"钻研团务制度，打磨细心能力"},
+                {key:"B", text:"学习时间规划，练习全局统筹"},
+                {key:"C", text:"锻炼社交表达，积累沟通经验"},
+                {key:"D", text:"搜集创意案例，储备策划思路"},
+                {key:"E", text:"全面涉猎，各项能力均衡提升"}
+            ]
+        },
+        {
+            title: "你认为组织部最核心的素养是？",
+            options: [
+                {key:"A", text:"心思缜密，把控每一处细节"},
+                {key:"B", text:"规划有序，擅长全局调度安排"},
+                {key:"C", text:"情商在线，维系多方人际关系"},
+                {key:"D", text:"思维灵活，拒绝死板固化流程"},
+                {key:"E", text:"综合均衡，各项能力无明显短板"}
+            ]
+        },
+        {
+            title: "接手一项从未接触过的全新团务工作时，你会？",
+            options: [
+                {key:"A", text:"熟读规章制度，吃透规则再动手"},
+                {key:"B", text:"梳理执行步骤，边实操边学习"},
+                {key:"C", text:"虚心请教前辈，少走弯路踩坑"},
+                {key:"D", text:"自主摸索，打造专属高效方法"},
+                {key:"E", text:"多方并行，学规则、问前辈、做规划同步推进"}
+            ]
+        }
+    ];
+
+    // 五个结果配置，填入舟舟宝图片直链
+    const resultConfig = {
+        A: {
+            title: "显微镜质检员",
+            tag: "标签：细节强迫症、纠错达人、返工绝缘体",
+            desc: "火眼金睛专攻细节，档案校对、文件审核零失误，微小疏漏都逃不过你的检查，做事严谨踏实，是部门材料安全的第一道防线。",
+            fit: "适配岗位：更适合团籍组或党务组（推优组）！团员档案整理、团籍审核、文稿校对、材料终审",
+            imgUrl: "https://s3.bmp.ovh/2026/07/26/wlCPfkkP.jpg"
+        },
+        B: {
+            title: "全局操盘手",
+            tag: "标签：时间管理大师、进度管控官、任务总指挥",
+            desc: "做事条理清晰，擅长排期分工、把控整体节奏，擅长梳理繁杂事务，专治团队拖延、流程混乱，大型活动全局把控非你莫属。",
+            fit: "适配岗位：更适合活动组！活动整体统筹、任务分配、流程管控、项目推进",
+            imgUrl: "https://s3.bmp.ovh/2026/07/26/lyhJ05AQ.jpg"
+        },
+        C: {
+            title: "暖心联络员",
+            tag: "标签：社交小天使、团队润滑剂、跨班传声筒",
+            desc: "共情力充足，沟通方式温和得体，擅长协调多方关系，搭建部门与各班沟通桥梁，化解沟通矛盾，维系团队融洽氛围。",
+            fit: "适配岗位：更适合团务组（发展新团员组）！班级对接、通知传达、人际协调、团队氛围维护",
+            imgUrl: "https://s3.bmp.ovh/2026/07/26/sOwezE2V.jpg"
+        },
+        D: {
+            title: "脑洞革新官",
+            tag: "标签：效率发明家、套路粉碎机、创意制造机",
+            desc: "反感机械重复的固化工作，乐于优化工作流程，擅长设计新颖有趣的活动形式，为组织部常规工作注入新鲜感与活力。",
+            fit: "适配岗位：更适合活动组！团日活动策划、流程优化、创意文案设计、形式创新",
+            imgUrl: "https://s3.bmp.ovh/2026/07/26/pJguI0xm.jpg"
+        },
+        E: {
+            title: "全面小能手",
+            tag: "标签：万能螺丝钉、多线执行者、均衡六边形战士",
+            desc: "不局限单一专长，质检、统筹、沟通、创意样样精通，环境适应力极强，哪里缺人就能补位到哪里，是团队应急支援核心骨干。",
+            fit: "适配岗位：团务党务组、团籍组、活动组都适合你！机动补位、跨板块协助、大型活动全能支援、临时突发事务处理",
+            imgUrl: "https://s3.bmp.ovh/2026/07/26/oGYC5SeQ.jpg"
+        }
+    };
+
+    // 全局变量
+    let currentPage = 0; // 当前题号，从0开始
+    const totalQ = questionData.length;
+    const answerArr = Array(totalQ).fill(null); // 存储每题答案，空为未作答
+
+    // DOM元素
+    const progressBar = document.getElementById('progressBar');
+    const pageText = document.getElementById('pageText');
+    const qTitle = document.getElementById('qTitle');
+    const optionBox = document.getElementById('optionBox');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitAllBtn = document.getElementById('submitAllBtn');
+    const resultBox = document.getElementById('resultBox');
+    const resImg = document.getElementById('resImg');
+    const resTitle = document.getElementById('resTitle');
+    const resTag = document.getElementById('resTag');
+    const resDesc = document.getElementById('resDesc');
+    const resFit = document.getElementById('resFit');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // 渲染当前题目
+    function renderQuestion() {
+        const item = questionData[currentPage];
+        // 更新页码文字
+        pageText.innerText = `第 ${currentPage+1} 题 / 共${totalQ}题`;
+        // 更新进度条
+        const percent = ((currentPage + 1) / totalQ) * 100;
+        progressBar.style.width = `${percent}%`;
+        // 渲染题干
+        qTitle.innerText = `${currentPage+1}. ${item.title}`;
+        // 渲染选项
+        optionBox.innerHTML = '';
+        item.options.forEach(opt => {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            if (answerArr[currentPage] === opt.key) {
+                div.classList.add('selected');
+            }
+            div.dataset.key = opt.key;
+            div.innerText = `${opt.key}. ${opt.text}`;
+            optionBox.appendChild(div);
+        })
+        // 绑定选项点击
+        bindOptionClick();
+        // 控制翻页按钮状态
+        prevBtn.disabled = currentPage === 0;
+        // 最后一题，下一题按钮隐藏，展示提交按钮
+        if (currentPage === totalQ - 1) {
+            nextBtn.style.display = 'none';
+            submitAllBtn.style.display = 'block';
+            // 全部答完才可提交
+            const allFinish = answerArr.every(item => item !== null);
+            submitAllBtn.disabled = !allFinish;
+        } else {
+            nextBtn.style.display = 'block';
+            submitAllBtn.style.display = 'none';
+        }
+    }
+
+    // 选项点击选中
+    function bindOptionClick() {
+        const options = optionBox.querySelectorAll('.option-item');
+        options.forEach(el => {
+            el.onclick = function() {
+                // 清空同题选中
+                options.forEach(ele => ele.classList.remove('selected'));
+                this.classList.add('selected');
+                // 保存答案
+                answerArr[currentPage] = this.dataset.key;
+                // 最后一题选中后，校验全部完成，开启提交按钮
+                if(currentPage === totalQ - 1){
+                    const allFinish = answerArr.every(item => item !== null);
+                    submitAllBtn.disabled = !allFinish;
+                }
+            }
+        })
+    }
+
+    // 上一题
+    prevBtn.addEventListener('click', () => {
+        if(currentPage > 0) {
+            currentPage--;
+            renderQuestion();
+        }
+    })
+
+    // 下一题
+    nextBtn.addEventListener('click', () => {
+        if(currentPage < totalQ - 1) {
+            currentPage++;
+            renderQuestion();
+        }
+    })
+
+    // 提交全部答案，计算结果
+    submitAllBtn.addEventListener('click', () => {
+        // 统计A/B/C/D/E票数
+        const count = {A:0,B:0,C:0,D:0,E:0};
+        answerArr.forEach(key => {
+            count[key]++;
+        })
+        // 找出最高值
+        let maxKey = 'A';
+        let maxNum = 0;
+        for(let k in count){
+            if(count[k] > maxNum){
+                maxNum = count[k];
+                maxKey = k;
+            }
+        }
+        // 展示结果
+        const res = resultConfig[maxKey];
+        resImg.src = res.imgUrl;
+        resTitle.innerText = res.title;
+        resTag.innerText = res.tag;
+        resDesc.innerText = res.desc;
+        resFit.innerText = res.fit;
+        resultBox.style.display = 'block';
+        resultBox.scrollIntoView({behavior: 'smooth'});
+    })
+
+    // 重置测试
+    resetBtn.addEventListener('click', () => {
+        currentPage = 0;
+        answerArr.fill(null);
+        resultBox.style.display = 'none';
+        renderQuestion();
+    })
+
+    // 初始化渲染第一题
+    renderQuestion();
+</script>
+</body>
+</html>
