@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>法政学院团委组织部招新趣味人格测试-ZZBTI</title>
+    <title>法政学院团委组织部招新趣味人格测评</title>
     <style>
         * {
             margin: 0;
@@ -20,6 +20,83 @@
             max-width: 680px;
             margin: 0 auto;
         }
+
+        /* ========== 欢迎启动页样式 ========== */
+        .start-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+        }
+        .start-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 28px;
+            box-shadow: 0 4px 20px rgba(0,30,80,0.09);
+            border: 1px solid #e1edfa;
+        }
+        .pig-icon {
+    margin-bottom: 16px;
+}
+.pig-icon img {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #E6F0FC;
+    box-shadow: 0 4px 12px rgba(0, 51, 119, 0.15);
+}
+        .start-title {
+            font-size: 26px;
+            color: #003377;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .start-subtitle {
+            color: #6688bb;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .intro-box {
+            background: #f0f6ff;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .intro-box p {
+            margin-bottom: 12px;
+        }
+        .intro-box p:last-child {
+            margin-bottom: 0;
+        }
+        .start-btn {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(135deg, #003377, #0047aa);
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,51,119,0.25);
+        }
+
+        /* ========== 答题页面（默认隐藏） ========== */
+        .test-page {
+            display: none;
+        }
+
         .header-box {
             text-align: center;
             margin-bottom: 30px;
@@ -193,10 +270,31 @@
 </head>
 <body>
 <div class="wrap">
-    <div class="header-box">
-        <h1>法政学院团委组织部招新趣味人格测试-ZZBTI</h1>
-        <div class="slogan">ZZBTI</div>
-    </div>
+    <!-- 【启动首页：舟舟宝圆形头像专属位置】 -->
+    <div class="start-page" id="startPage">
+        <div class="start-card">
+            <div class="pig-icon">
+                <!-- ========== 把引号内替换成你的舟舟宝图片Base64编码/网络直链 ========== -->
+                <img src="https://s3.bmp.ovh/2026/07/28/TASKgADS.jpg" alt="舟舟宝IP形象">
+            </div>
+            <h2 class="start-title">ZZBTI</h2>
+            <p class="start-subtitle">法政学院团委组织部招新趣味人格测试</p>
+            <div class="intro-box">                 
+                 <p>亲爱的师弟师妹们：</p >
+                 <p>欢迎了解法政学院团委组织部！我们主要负责团员档案管理、团日活动策划、团务党务建设、团员联络统筹等等，是学院团学工作的核心枢纽部门。</p >
+                 <p>不用害怕零基础！师兄师姐全程手把手教学，耐心带教，氛围轻松温暖。</p >
+                 <p>完成这份10道小题测试，解锁专属你的舟舟宝人设，看看你最适合组织部哪类岗位吧～</p >
+             </div>
+             <button class="start-btn" id="goTestBtn">开始测试 🚀</button>
+         </div>
+     </div>
+
+    <!-- 原有答题页面 -->
+    <div class="test-page" id="testPage">
+        <div class="header-box">
+            <h1>法政学院团委组织部招新趣味人格测试</h1>
+            <div class="slogan">ZZBTI</div>
+        </div>
 
     <!-- 进度条 -->
     <div class="progress-bar-box">
@@ -229,11 +327,22 @@
     <button class="reset-btn" id="resetBtn">重新开始测试</button>
 
     <div class="footer-text">
-        以法为帆，向海而行！无论你是质检员、操盘手、联络员、革新官，或是全面小能手，组织部零基础手把手教学，档案管理、活动统筹、班级对接、机动补位，与舟舟宝一起守护法治，期待你的加入！
+            以法为帆，向海而行！无论你是质检员、操盘手、联络员、革新官，或是全面小能手，组织部零基础手把手教学，档案管理、活动统筹、班级对接、机动补位，与舟舟宝一起守护法治，组织部期待你的加入！
+        </div>
     </div>
 </div>
 
 <script>
+    // 页面切换逻辑
+    const startPage = document.getElementById('startPage');
+    const testPage = document.getElementById('testPage');
+    const goTestBtn = document.getElementById('goTestBtn');
+    goTestBtn.addEventListener('click', () => {
+        startPage.style.display = 'none';
+        testPage.style.display = 'block';
+        renderQuestion(); //进入答题页自动渲染第一题
+    });
+
     // 10道题目数据
     const questionData = [
         {
